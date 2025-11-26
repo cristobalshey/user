@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecotrack Register</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #E9FFF1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* MAIN CARD */
+    .container {
+      width: 1000px;
+      height: 650px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+
+    /* LEFT SIDE */
+    .left {
+      width: 50%;
+      background: linear-gradient(180deg, #5BE28E, #34C759);
+      padding: 50px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .left h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .left p {
+      font-size: 1rem;
+      opacity: 0.9;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    .left img {
+      width: 230px;
+      margin: 0 auto;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* RIGHT SIDE */
+    .right {
+      width: 50%;
+      padding: 60px 50px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2b4d36;
+      margin-bottom: 10px;
+    }
+
+    .right p {
+      color: #3a5f49;
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 45px;
+      border-radius: 30px;
+      border: 1px solid #cde8d6;
+      background: #f5fff9;
+      outline: none;
+      font-size: 1rem;
+    }
+
+
+    /* Left lock icon */
+.input-group .left-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #2da94b;
+  pointer-events: none;
+}
+
+/* Right eye icon */
+.input-group .toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #2da94b;
+  cursor: pointer;
+}
+
+
+    .register-btn {
+      width: 100%;
+      padding: 14px;
+      background: #34C759;
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.2s ease;
+    }
+
+    .register-btn:hover {
+      background: #2da94b;
+      transform: translateY(-3px);
+    }
+
+    .links {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .links a {
+      color: #1d7f3c;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+  <!-- LEFT PANEL -->
+  <div class="left">
+    <h1>Create Your Ecotrack Account</h1>
+    <p>Join us and start your eco journey today.</p>
+    <img src="images/rawr.png" alt="Illustration">
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right">
+    <h2>Register</h2>
+    <p>Fill in your details to get started.</p>
+
+    <form action="admin_reg.php" method="POST">
+
+      <div class="input-group">
+        <i class="fas fa-user left-icon"></i>
+        <input type="text" name="first_name" placeholder="First Name" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-user  left-icon"></i>
+        <input type="text" name="last_name" placeholder="Last Name" required>
+      </div>
+
+      <div class="input-group">
+        <i class="fas fa-envelope left-icon "></i>
+        <input type="email" name="email" placeholder="Email" required>
+      </div>
+
+<div class="input-group">
+  <i class="fa fa-lock left-icon"></i>
+  <input type="password" id="password" name="password" placeholder="Password" required>
+  <i class="fa fa-eye-slash toggle-password" id="togglePass1"></i>
+</div>
+
+<div class="input-group">
+  <i class="fa fa-lock left-icon"></i>
+  <input type="password" id="admin_key" name="admin_key" placeholder="Enter Admin Key" required>
+  <i class="fa fa-eye-slash toggle-password" id="togglePass2"></i>
+</div>
+
+
+<button type="submit" class="register-btn">Register</button>
+
+<div class="links">
+  <p>Already have an account? <a href="index.html">Login here</a></p>
+</div>
+
+
+ <script>
+  const passwordField = document.getElementById("password");
+  const adminKeyField = document.getElementById("admin_key");
+
+  const togglePass1 = document.getElementById("togglePass1");
+  const togglePass2 = document.getElementById("togglePass2");
+
+  // Toggle main password
+  togglePass1.addEventListener("click", () => {
+    passwordField.type = passwordField.type === "password" ? "text" : "password";
+    togglePass1.classList.toggle("fa-eye");
+    togglePass1.classList.toggle("fa-eye-slash");
+  });
+
+  // Toggle admin key
+  togglePass2.addEventListener("click", () => {
+    adminKeyField.type = adminKeyField.type === "password" ? "text" : "password";
+    togglePass2.classList.toggle("fa-eye");
+    togglePass2.classList.toggle("fa-eye-slash");
+  });
+</script>
+
+
+</body>
+</html>

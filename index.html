@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecotrack</title>
+
+  <!-- Theme color -->
+  <meta name="theme-color" content="#4CAF50">
+
+  <!-- Manifest -->
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #B8F1A0, #76D36B, #54B948, #D9F99D);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #2e4d25;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .blob {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+      border-radius: 50%;
+      top: 10%;
+      right: 10%;
+      filter: blur(40px);
+      animation: float 8s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+    }
+
+    .landing-container {
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 40px 30px;
+      max-width: 380px;
+      width: 90%;
+      height: 600px;
+      z-index: 1;
+      animation: fadeUp 1.5s ease-out;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .center-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: auto;
+      margin-bottom: auto;
+      gap: 8px;
+    }
+
+    .landing-logo {
+      width: 240px;
+      animation: popIn 1.5s ease-out;
+      margin: 0;
+    }
+
+    .title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #2e4d25;
+      margin: 0;
+      line-height: 1.1;
+      text-shadow: 0 0 6px rgba(46, 77, 37, 0.2);
+    }
+
+    .bottom-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .get-started-btn {
+      font-family: 'Orbitron', sans-serif;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #4CAF50, #2e7d32);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(46, 125, 50, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .get-started-btn i {
+      font-size: 1rem;
+    }
+
+    .get-started-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 24px rgba(46, 125, 50, 0.45);
+    }
+
+    .recycling-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      color: #2e4d25;
+      opacity: 0.85;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob"></div>
+
+  <div class="landing-container">
+    <div class="center-content">
+      <img src="images/re.png" alt="Ecotrack" class="landing-logo">
+      <h1 class="title">Ecotrack</h1>
+    </div>
+
+    <div class="bottom-content">
+      <button class="get-started-btn" id="installBtn">
+        <i class="fa-solid fa-leaf"></i> Get Started
+      </button>
+      <div class="recycling-text">Let’s make recycling fun together!</div>
+    </div>
+  </div>
+
+  <script>
+    // Redirect to login page
+    function redirectToLogin() {
+      window.location.href = "login.html"; 
+    }
+
+    // Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+      .then(() => console.log('Service Worker registered'))
+      .catch(err => console.log('Service Worker registration failed:', err));
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      // Show install button
+      installBtn.style.display = 'flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`User response: ${outcome}`);
+        deferredPrompt = null;
+      } else {
+        // fallback to normal login redirect
+        redirectToLogin();
+      }
+    });
+  </script>
+</body>
+</html>

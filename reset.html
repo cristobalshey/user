@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reset Password — EcoTrack</title>
+<style>
+body { font-family: Arial; background: #f0f0f0; display: flex; justify-content:center; align-items:center; height:100vh; }
+.card { background: #fff; padding: 30px 25px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); width: 300px; }
+h2 { text-align:center; margin-bottom:20px; color:#333; }
+input[type="password"] { width:100%; padding:10px; margin-bottom:15px; border-radius:5px; border:1px solid #ccc; }
+button { width:100%; padding:10px; border:none; border-radius:5px; background:#ffc107; color:#333; font-weight:bold; cursor:pointer; }
+button:hover { background:#e0a800; }
+.message { text-align:center; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Reset Password</h2>
+    <form id="resetForm">
+        <input type="password" name="password" placeholder="New Password" required>
+        <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+        <input type="hidden" name="token" id="token">
+        <button type="submit">Reset Password</button>
+    </form>
+    <div class="message" id="resetMsg"></div>
+</div>
+
+<script>
+// Get token from URL
+const params = new URLSearchParams(window.location.search);
+document.getElementById('token').value = params.get('token');
+
+document.getElementById('resetForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const formData = new FormData(this);
+
+    fetch('reset_password.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        const msg = document.getElementById('resetMsg');
+        msg.style.color = data.status === 'success' ? 'green' : 'red';
+        msg.textContent = data.message;
+    })
+    .catch(err => console.error(err));
+});
+</script>
+
+</body>
+</html>

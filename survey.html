@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ecotrack Survey</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+.container {
+  width: 100%;
+  max-width: 500px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  padding-bottom: 4vw;
+}
+
+
+/* Content area grows to fill available space */
+.content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* keep items at top */
+}
+
+/* Scroll box fills content and has min-height */
+.scroll-box {
+  width: 94%;
+  flex: 1;
+  min-height: 200px;  /* ensures visible area even if few items */
+  overflow-y: auto;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3vw;  /* spacing between cards */
+}
+
+
+    .survey-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #355C26;
+      margin-bottom: 15px;
+      background: rgba(126, 217, 87, 0.15);
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .survey-desc {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #355C26;
+      margin-bottom: 30px;
+      max-width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0.9;
+    }
+
+    .question {
+      margin-bottom: 20px;
+      color: #355C26;
+      font-size: 0.95rem;
+      text-align: center;
+      font-weight: 600;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .answers {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .answers label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f2f2f2;
+      padding: 12px 18px;
+      border-radius: 20px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .answers label:focus {
+      outline: 2px solid #4CAF50;
+    }
+
+    .answers input[type="radio"] {
+      accent-color: #4CAF50;
+      transform: scale(1.2);
+    }
+
+    .answers label:hover {
+      background: #C8E6C9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .submit-btn {
+      background: linear-gradient(to right, #76D36B, #54B948);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 15px 0;
+      width: 100%;
+      margin-top: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 6px 16px rgba(76, 175, 80, 0.3);
+      max-width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+.center-container {
+  width: 100%;
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center;
+  margin-top: 20px;
+}
+
+    .submit-btn:hover {
+      background: linear-gradient(to right, #54B948, #76D36B);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+      .survey-title {
+        font-size: 1.4rem;
+        padding: 18px;
+        max-width: 100%;
+      }
+      .survey-desc {
+        font-size: 0.9rem;
+        max-width: 100%;
+      }
+      .question {
+        font-size: 0.9rem;
+        padding: 12px;
+        max-width: 100%;
+      }
+      .answers {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .answers label {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+        justify-content: center;
+      }
+      .submit-btn {
+        font-size: 0.95rem;
+        padding: 14px 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+    <div class="container">
+  <div class="survey-title">Waste Recycling Awareness</div>
+  <div class="survey-desc">
+    Ang layunin ng survey na ito ay upang malaman ang iyong
+    kaalaman at kasanayan sa tamang paghihiwalay ng basura sa inyong lugar.
+  </div>
+
+  <form id="surveyForm" action="submit_survey.php" method="POST">
+    <div class="question">
+      <label>1. Alam mo ba ang tamang paraan ng paghihiwalay ng basura?</label>
+      <div class="answers">
+        <label><input type="radio" name="q1" value="Oo" required /> Oo</label>
+        <label><input type="radio" name="q1" value="Hindi" /> Hindi</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label>2. Ipinaghiwalay mo ba ang iyong basura sa nabubulok at di-nabubulok na lalagyan?</label>
+      <div class="answers">
+        <label><input type="radio" name="q2" value="Oo" required /> Oo</label>
+        <label><input type="radio" name="q2" value="Hindi" /> Hindi</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label>3. May malinaw bang label ang mga basurahan sa iyong paligid para sa tamang paghihiwalay ng basura?</label>
+      <div class="answers">
+        <label><input type="radio" name="q3" value="Oo" required /> Oo</label>
+        <label><input type="radio" name="q3" value="Hindi" /> Hindi</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label>4. Nakatanggap ka na ba ng gabay o instruksyon kung paano ang wastong paghihiwalay ng basura?</label>
+      <div class="answers">
+        <label><input type="radio" name="q4" value="Oo" required /> Oo</label>
+        <label><input type="radio" name="q4" value="Hindi" /> Hindi</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <label>5. Handa ka bang sumali sa isang programa na nagtataguyod ng tamang paghihiwalay ng basura?</label>
+      <div class="answers">
+        <label><input type="radio" name="q5" value="Oo" required /> Oo</label>
+        <label><input type="radio" name="q5" value="Hindi" /> Hindi</label>
+      </div>
+    </div>
+<div class="center-container">
+  <button class="submit-btn">Submit</button>
+</div>
+
+  </form>
+</body>
+</html>

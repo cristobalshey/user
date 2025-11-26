@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ecotrack Register</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #1a1a1a;
+    }
+
+    /* MAIN PAGE WRAPPER → Ensures equal left & right spacing */
+    .page {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px; /* equal padding on both sides */
+    }
+
+    /* TOP SECTION */
+    .top-section {
+      background: linear-gradient(135deg, #4CAF50, #2e7d32);
+      height: 60px;
+      padding: 25px;
+      color: white;
+      position: relative;
+      border-radius: 20px;
+      margin-bottom: 25px;
+    }
+
+    .top-section h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    /* Image positioned properly inside container */
+    .game-img {
+      width: 150px;
+      position: absolute;
+      right: 5px;
+      bottom: -20px;
+    }
+
+    /* INPUT AREA */
+    .input-area {
+      padding: 25px 30px 35px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .input-group {
+      position: relative;
+      width: 100%;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-group i {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #2e7d32;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .input-group .fa-envelope,
+    .input-group .fa-user,
+    .input-group .fa-user-tag,
+    .input-group .fa-lock {
+      left: 14px;
+      pointer-events: none;
+    }
+
+    .toggle-password {
+      right: 14px;
+      color: #2e7d32;
+      opacity: 0.8;
+    }
+
+    .toggle-password:hover {
+      opacity: 1;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 45px;
+      border-radius: 30px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.3);
+      font-size: 1rem;
+      color: #2e4d25;
+      transition: 0.3s ease;
+    }
+
+    .input-field:focus {
+      background: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+    }
+
+    .role-select {
+      width: 100%;
+      padding: 14px 45px;
+      border-radius: 30px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.3);
+      font-size: 1rem;
+      color: #2e4d25;
+      transition: 0.3s ease;
+    }
+
+    .role-select:focus {
+      background: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+    }
+
+    .password-rules {
+      font-size: 0.8rem;
+      color: #666;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .password-rules span {
+      display: block;
+    }
+
+    .valid {
+      color: green;
+    }
+
+    .register-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      color: white;
+      background: linear-gradient(135deg, #4CAF50, #2e7d32);
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s ease;
+    }
+
+    .register-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+    }
+
+    .links {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .links a {
+      color: #1b5e20;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <div class="top-section">
+      <h2>Create<br>Account.</h2>
+      <img src="images/gamen.png" alt="Ecotrack Logo" class="game-img">
+    </div>
+
+    <div class="input-area">
+      <form id="registerForm" action="register_process.php" method="POST" onsubmit="return validateForm()">
+
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" name="first_name" class="input-field" placeholder="First Name" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" name="last_name" class="input-field" placeholder="Last Name" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" name="email" class="input-field" placeholder="Email" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" name="password" class="input-field" placeholder="Password" required>
+          <i class="fa-solid fa-eye-slash toggle-password" id="togglePassword"></i>
+        </div>
+
+        <div class="password-rules">
+          <span id="rule-length">❌ Minimum 8 characters</span>
+          <span id="rule-letter">❌ Uppercase or lowercase letter</span>
+          <span id="rule-number">❌ At least one number</span>
+          <span id="rule-special">❌ Special character (!@#$%)</span>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-user-tag"></i>
+          <select name="role" class="role-select" required>
+            <option value="" disabled selected>Select Role</option>
+            <option value="user">User</option>
+            <option value="facilitator">Facilitator</option>
+          </select>
+        </div>
+
+        <button type="submit" class="register-btn">Register</button>
+
+        <div class="links">
+          <p>Already have an account? <a href="login.html">Login</a></p>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('password');
+
+    togglePassword.addEventListener('click', () => {
+      const type = passwordField.type === 'password' ? 'text' : 'password';
+      passwordField.type = type;
+      togglePassword.classList.toggle('fa-eye');
+      togglePassword.classList.toggle('fa-eye-slash');
+    });
+
+    const passwordInput = document.getElementById("password");
+    const rules = {
+      length: document.getElementById("rule-length"),
+      letter: document.getElementById("rule-letter"),
+      number: document.getElementById("rule-number"),
+      special: document.getElementById("rule-special")
+    };
+
+    passwordInput.addEventListener("input", () => {
+      const val = passwordInput.value;
+
+      rules.length.classList.toggle("valid", val.length >= 8);
+      rules.length.textContent = val.length >= 8 ? "✅ Min 8 chars" : "❌ Min 8 chars";
+
+      rules.letter.classList.toggle("valid", /[A-Za-z]/.test(val));
+      rules.letter.textContent = /[A-Za-z]/.test(val) ? "✅ Letter" : "❌ Letter";
+
+      rules.number.classList.toggle("valid", /\d/.test(val));
+      rules.number.textContent = /\d/.test(val) ? "✅ Number" : "❌ Number";
+
+      rules.special.classList.toggle("valid", /[^\w]/.test(val));
+      rules.special.textContent = /[^\w]/.test(val) ? "✅ Special char" : "❌ Special char";
+    });
+
+    function validateForm() {
+      const allValid = document.querySelectorAll(".password-rules .valid").length === 4;
+      if (!allValid) {
+        alert("Password must meet all requirements.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+</body>
+</html>
